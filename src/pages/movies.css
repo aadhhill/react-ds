@@ -1,61 +1,304 @@
-.m-section{
-  height: 100vh;  
-  width: 100vw;
+.movies-page {
+  background-color: var(--bg);
+  min-height: 100vh;
+  display: flex;
+}
+
+.m-section {
+  flex: 1;
+  width: calc(100% - 68px);
+  margin-left: 68px;
+  padding-bottom: 48px;
+}
+
+/* Browse All Movies View */
+.m-browse {
+  padding: 36px 32px 48px;
+}
+
+.m-browse-header h1 {
+  margin: 0 0 6px;
+  font-size: 32px;
+}
+
+.m-browse-header p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.m-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.m-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 20px;
+}
+
+.m-grid-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.m-grid-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.55);
+}
+
+.m-grid-poster {
+  position: relative;
+  height: 290px;
+  background-color: #111118;
+}
+
+.m-grid-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  font-family: "Montserrat",sans-serif;
 }
-.m-hero img{
-    height: 100px;
-    padding-left: 20px;
 
+.m-grid-rate {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(11, 11, 15, 0.85);
+  border: 1px solid var(--border);
+  color: #ffd166;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
 }
-.special img{
-    height: 35px;
-}
-.special button{
-    background: none;
-    border: none;
-}
-.m-hero{
-    background: linear-gradient(to top,rgba(0,0,0,1.0),rgba(0,0,0,0.1)),url("../assets/salar.jpeg");
-    padding-top: 100px;
-    padding-bottom: 100px;
-    background-size: cover;
-    
-}
-.m-hero-button{
-    display: flex;
-    justify-content: left;
-    align-items: center;
-    padding-left: 20px;
-    gap: 12px;
-    padding-top: 20px;
-}
-.ply{
-    background: none;
-    background-color: white;
-    border: none;
-    padding: 12px;
-    width: 70px;
-    border-radius: 10px;
-}
-.content{
-    display: flex;
-    color: white;
-    padding-left: 20px;
-    padding-right: 20px;
-    gap: 12px;
-    justify-content: space-between;
-}
-.side1{
-    font-size: 16px;
-    /* width: 10%; */
 
+.m-grid-info {
+  padding: 14px;
 }
-.side2 h1{
-     font-size: 20px;
 
+.m-grid-info h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.side2 p{
-    font-size: 15px;
+
+.m-grid-genre {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.m-grid-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Movie Details View */
+.m-hero {
+  min-height: 460px;
+  background-size: cover;
+  background-position: center;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.m-back {
+  align-self: flex-start;
+  margin-bottom: auto;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.m-pills span {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border);
+}
+
+.m-pills .m-gold {
+  background: rgba(255, 209, 102, 0.16);
+  border-color: rgba(255, 209, 102, 0.4);
+  color: #ffd166;
+}
+
+.m-logo {
+  height: 92px;
+  width: auto;
+  max-width: 100%;
+  align-self: flex-start;
+}
+
+.m-hero h1 {
+  margin: 0;
+  font-size: 40px;
+}
+
+.m-hero-button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action-pill.active {
+  background-color: rgba(229, 9, 20, 0.25);
+  border-color: var(--accent);
+}
+
+.action-pill img {
+  width: 19px;
+  height: 19px;
+}
+
+.player-box {
+  margin: 20px 32px 0;
+  padding: 20px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.player-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.player-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.player-close:hover {
+  background-color: var(--accent);
+}
+
+.trailer-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 500px;
+  background: #000000;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.trailer-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.player-box video {
+  width: 100%;
+  max-height: 460px;
+  border-radius: 8px;
+}
+
+.player-fallback {
+  margin: 24px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 32px;
+  padding: 32px 32px 16px;
+}
+
+.side1 h2,
+.side2 h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.side1 p,
+.side2 p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+@media (max-width: 768px) {
+  .m-section {
+    width: 100%;
+    margin-left: 0;
+    padding-bottom: 80px;
+  }
+
+  .m-browse {
+    padding: 24px 16px 80px;
+  }
+
+  .m-hero {
+    min-height: 360px;
+    padding: 24px 16px;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    padding: 20px 16px;
+  }
 }

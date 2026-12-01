@@ -1,35 +1,125 @@
-.log-main
-{
-  /* width: 100vw;   */
-    font-family: "Raleway", sans-serif;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url("../assets/netflix_drop.jpg");
+.log-main {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 16px 32px;
+  position: relative;
+  background:
+    radial-gradient(circle at top, rgba(229, 9, 20, 0.16), transparent 55%),
+    linear-gradient(rgba(7, 7, 10, 0.7), rgba(7, 7, 10, 0.9)),
+    url("../assets/netflix_drop.jpg");
+  background-size: cover;
+  background-position: center;
 }
-.details{
-    background-color: rgba(0,0,0,0.7);
-    color: white;
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    border-radius: 10px;
-}
-.details input{
-    color: white;
-    background-color: rgb(77, 76, 76);
-    border: none;
-    font-size: 16px;
-    padding: 12px;
-    border-radius: 8px;
 
+.auth-logo {
+  position: absolute;
+  top: 24px;
+  left: 32px;
 }
-.details button{
-    color: white;
-    background-color: red;
-    font-size: 16px;
-    padding: 12px;
-    border: none;
-    border-radius: 7px;
+
+.details {
+  background: rgba(15, 15, 22, 0.84);
+  backdrop-filter: blur(16px);
+  padding: 34px 30px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  width: 100%;
+  max-width: 390px;
+}
+
+.details h1 {
+  margin: 0 0 18px;
+  font-size: 28px;
+}
+
+.details form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.details input {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  font-size: 15px;
+  padding: 13px 14px;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.details input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.3);
+}
+
+.details input::placeholder {
+  color: #8c8c9c;
+}
+
+.details button {
+  color: #ffffff;
+  background-color: var(--accent);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 4px;
+  box-shadow: 0 8px 20px rgba(229, 9, 20, 0.35);
+  transition: background-color 0.2s ease;
+}
+
+.details button:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.details button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  background-color: rgba(229, 9, 20, 0.2);
+  border: 1px solid rgba(229, 9, 20, 0.55);
+  color: #ffb8bc;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+
+.auth-success {
+  background-color: rgba(46, 160, 67, 0.2);
+  border: 1px solid rgba(46, 160, 67, 0.55);
+  color: #b5f5bc;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+
+.auth-switch {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.auth-switch a {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }

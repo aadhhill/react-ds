@@ -1,0 +1,130 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 68px;
+  height: 100vh;
+  background: rgba(10, 10, 14, 0.92);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  gap: 36px;
+  z-index: 30;
+}
+
+.sidebar-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sidebar-links a,
+.sidebar-signin {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-signin {
+  margin-top: auto;
+}
+
+.sidebar-links a img {
+  width: 21px;
+  height: 21px;
+  opacity: 0.8;
+}
+
+.sidebar-links a:hover,
+.sidebar-signin:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--border);
+  color: #ffffff;
+}
+
+.sidebar-links a.active,
+.sidebar-signin.active {
+  background-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(229, 9, 20, 0.35);
+}
+
+.sidebar-links a.active img {
+  opacity: 1;
+}
+
+.sidebar-links a::after,
+.sidebar-signin::after {
+  content: attr(data-label);
+  position: absolute;
+  left: calc(100% + 10px);
+  background: #1d1d26;
+  color: #ffffff;
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.sidebar-links a:hover::after,
+.sidebar-signin:hover::after {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 62px;
+    flex-direction: row;
+    padding: 0 12px;
+    border-right: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .sidebar-logo {
+    display: none;
+  }
+
+  .sidebar-links {
+    flex-direction: row;
+    flex: 1;
+    justify-content: space-around;
+  }
+
+  .sidebar-signin {
+    margin-top: 0;
+  }
+
+  .sidebar-links a::after,
+  .sidebar-signin::after {
+    display: none;
+  }
+}
